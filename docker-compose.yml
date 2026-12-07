@@ -1,0 +1,66 @@
+services:
+  mongo:
+    image: mongo:7.0.50
+    container_name: igas-mongo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-iga}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-iga-studio-local}
+      MONGO_INITDB_DATABASE: igas
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "-u", "${MONGO_USER:-iga}", "-p", "${MONGO_PASSWORD:-iga-studio-local}", "--authenticationDatabase", "admin", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: igas-app
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGODB_URI: mongodb://${MONGO_USER:-iga}:${MONGO_PASSWORD:-iga-studio-local}@mongo:27017/igas?authSource=admin
+      SESSION_SECRET: ${SESSION_SECRET}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:studio@example.com}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-igasatelier@gmail.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      APP_URL: ${APP_URL:-http://localhost:3010}
+      ADMIN_URL: ${ADMIN_URL:-}
+      TZ: Asia/Kolkata
+      PDF_DIR: /app/storage/agreements
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    ports:
+      - "127.0.0.1:3010:3000"
+    volumes:
+      - agreements:/app/storage
+
+  caddy:
+    image: caddy:2
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:-localhost}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  mongo_data:
+  agreements:
+  caddy_data:
+  caddy_config:

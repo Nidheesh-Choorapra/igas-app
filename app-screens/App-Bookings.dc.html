@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio app — Bookings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+.t-dark{--bg:#0a0d0c;--sf:#121715;--sr:#18201d;--ln:#2a332f;--lns:#5c6661;--ink:#f4eee3;--mut:#a9a397;--gold:#c9a55c;--gt:#c9a55c;--gs:#2b2617;--pb:#c9a55c;--pt:#0a0d0c;--s-lead:#b9ae93;--s-adv:#c9a55c;--s-con:#4db08c;--s-done:#7e8582;--s-can:#d07a6c}
+.t-light{--bg:#fbf8f2;--sf:#ffffff;--sr:#f4efe5;--ln:#e3dccd;--lns:#8d8676;--ink:#141716;--mut:#5c605c;--gold:#a8823a;--gt:#7e5f22;--gs:#f3e9d2;--pb:#0f3b30;--pt:#f4eee3;--s-lead:#8a7a55;--s-adv:#a8823a;--s-con:#0f5a45;--s-done:#6b706d;--s-can:#a3473a}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 390px; min-height: 1100px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: Jost, sans-serif; display: flex; flex-direction: column; position: relative;">
+<header style="padding: 20px 16px 8px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;">
+<div><span style="font: 500 11px/1.4 Cinzel, serif; letter-spacing: .28em; color: var(--gt);">IGA'S MAKEOVER</span><h1 style="margin: 2px 0 0; font: 500 30px/1.1 'Cormorant Garamond', serif;">Bookings</h1></div>
+<span style="font: 400 13px/20px Jost, sans-serif; color: var(--mut);">{{count}}</span>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 14px; border: 1px solid var(--lns); border-radius: 2px; background: var(--sf);">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="color: var(--mut);"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input value="{{q}}" onChange="{{setQ}}" placeholder="Search by client name" aria-label="Search bookings by client name" style="flex: 1; border: 0; outline: none; background: transparent; color: var(--ink); font: 400 15px/20px Jost, sans-serif; min-height: 44px;">
+</label>
+<div role="group" aria-label="Filter by status" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 0 -16px; padding-left: 16px; padding-right: 16px;">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+</div>
+</header>
+
+<div style="flex: 1; padding: 8px 16px 100px; display: flex; flex-direction: column; gap: 18px;">
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 24px 0; padding: 24px; border: 1px dashed var(--ln); border-radius: 6px; text-align: center; font: 400 14px/20px Jost, sans-serif; color: var(--mut);">No bookings match. Try another filter or name.</p>
+</sc-if>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<section style="display: flex; flex-direction: column; gap: 8px;">
+<h2 style="margin: 0; font: 500 11px/1.4 Cinzel, serif; letter-spacing: .28em; color: var(--gt);">{{g.month}}</h2>
+<sc-for list="{{g.items}}" as="b" hint-placeholder-count="3">
+<a href="App-Booking.dc.html" style="text-decoration: none; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px; background: var(--sf); border: 1px solid var(--ln); border-radius: 6px;">
+<span style="display: flex; flex-direction: column; align-items: center; padding-top: 2px;"><span style="font: 500 26px/1 'Cormorant Garamond', serif;">{{b.day}}</span><span style="font: 500 11px/1.6 Jost, sans-serif; letter-spacing: .08em; color: var(--mut);">{{b.wd}}</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px;"><span style="{{b.nameStyle}}">{{b.name}}</span><span style="display: inline-flex; align-items: center; gap: 6px; flex: none; font: 500 11px/14px Jost, sans-serif; color: var(--mut);"><span style="{{b.markStyle}}"></span>{{b.statusLabel}}</span></span>
+<span style="font: 400 13px/18px Jost, sans-serif; color: var(--mut);">{{b.cat}} · {{b.persons}} · ready by {{b.time}}</span>
+<span style="font: 400 13px/18px Jost, sans-serif; color: var(--mut);">{{b.place}}</span>
+<span style="{{b.balStyle}}">{{b.bal}}</span>
+</span>
+</a>
+</sc-for>
+</section>
+</sc-for>
+</div>
+
+<nav aria-label="App" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: var(--sf); border-top: 1px solid var(--ln); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center;">
+<a href="App-Calendar.dc.html" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--mut); font: 500 11px/1 Jost, sans-serif;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Calendar</a>
+<a href="App-Bookings.dc.html" aria-current="page" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--gt); font: 500 11px/1 Jost, sans-serif;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"></path></svg>Bookings</a>
+<a href="App-NewBooking.dc.html" aria-label="New booking" style="justify-self: center; width: 56px; height: 56px; border-radius: 999px; background: var(--pb); color: var(--pt); display: grid; place-items: center; margin-top: -24px; box-shadow: 0 8px 24px rgba(0,0,0,.35);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+<a href="App-Clients.dc.html" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--mut); font: 500 11px/1 Jost, sans-serif;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>Clients</a>
+<a href="App-Settings.dc.html" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--mut); font: 500 11px/1 Jost, sans-serif;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg>Settings</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { f: 'upcoming', q: '' }; }
+  renderVals() {
+    const theme = this.props.theme || 'dark';
+    const B = [
+      { m: 'DECEMBER 2026', d: 8, wd: 'TUE', name: 'Meera K.', st: 'lead', cat: 'Guest', persons: '4 persons', time: '10:30 AM', place: 'Irinjalakuda', bal: 0, total: 0 },
+      { m: 'DECEMBER 2026', d: 12, wd: 'SAT', name: 'Anjali Ramesh', st: 'advance', cat: 'Bridal', persons: '14 persons', time: '6:30 AM', place: 'Sree Krishna Temple, Guruvayur', bal: 60000, total: 85000 },
+      { m: 'DECEMBER 2026', d: 14, wd: 'MON', name: 'Divya & Arjun', st: 'confirmed', cat: 'Bridal + Groom', persons: '8 persons', time: '7:00 AM', place: 'Kochi', bal: 42000, total: 62000 },
+      { m: 'DECEMBER 2026', d: 14, wd: 'MON', name: 'Sneha M.', st: 'lead', cat: 'Model shoot', persons: '1 person', time: '3:00 PM', place: 'Fort Kochi', bal: 0, total: 0 },
+      { m: 'DECEMBER 2026', d: 20, wd: 'SUN', name: 'Fathima N.', st: 'confirmed', cat: 'Bridal', persons: '5 persons', time: '8:00 AM', place: 'Kozhikode', bal: 30000, total: 45000 },
+      { m: 'DECEMBER 2026', d: 27, wd: 'SUN', name: 'Lakshmi P.', st: 'advance', cat: 'Guest', persons: '5 persons', time: '11:00 AM', place: 'Palakkad', bal: 9000, total: 14000 },
+      { m: 'JANUARY 2027', d: 18, wd: 'MON', name: 'Reshma T.', st: 'advance', cat: 'Bridal', persons: '6 persons', time: '7:30 AM', place: 'Thrissur', bal: 38000, total: 55000 },
+      { m: 'DECEMBER 2026', d: 3, wd: 'THU', name: 'Riya S.', st: 'done', cat: 'Guest', persons: '2 persons', time: '9:00 AM', place: 'Thrissur', bal: 0, total: 6000 },
+      { m: 'NOVEMBER 2026', d: 29, wd: 'SUN', name: 'Neha V.', st: 'cancelled', cat: 'Bridal', persons: '3 persons', time: '8:00 AM', place: 'Ernakulam', bal: 0, total: 40000 }
+    ];
+    const label = { lead: 'Lead', advance: 'Advance paid', confirmed: 'Confirmed', done: 'Completed', cancelled: 'Cancelled' };
+    const mark = (st) => {
+      const b = 'display:inline-block;box-sizing:border-box;width:10px;height:10px;border-radius:999px;flex:none;';
+      if (st === 'lead') return b + 'border:1.5px dashed var(--s-lead);';
+      if (st === 'advance') return b + 'border:1.5px solid var(--s-adv);background:linear-gradient(90deg,var(--s-adv) 50%,transparent 50%);';
+      if (st === 'confirmed') return b + 'background:var(--s-con);';
+      if (st === 'done') return b + 'background:var(--s-done);';
+      return b + 'border-radius:2px;background:var(--s-can);';
+    };
+    const filters = [['upcoming', 'Upcoming'], ['lead', 'Lead'], ['advance', 'Advance paid'], ['confirmed', 'Confirmed'], ['done', 'Completed'], ['cancelled', 'Cancelled'], ['all', 'All']];
+    const f = this.state.f, q = this.state.q.trim().toLowerCase();
+    const chips = filters.map(([k, l]) => ({ label: l, pressed: String(f === k), pick: () => this.setState({ f: k }),
+      style: 'flex:none;min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;font:500 13px/1 Jost,sans-serif;white-space:nowrap;' + (f === k ? 'background:var(--gold);color:var(--pt);border:1px solid var(--gold);' : 'background:transparent;color:var(--ink);border:1px solid var(--lns);') }));
+    const keep = B.filter((b) => (f === 'all' || (f === 'upcoming' ? ['lead', 'advance', 'confirmed'].includes(b.st) : b.st === f)) && (!q || b.name.toLowerCase().includes(q)));
+    const groups = [];
+    keep.forEach((b) => {
+      let g = groups.find((x) => x.month === b.m); if (!g) { g = { month: b.m, items: [] }; groups.push(g); }
+      g.items.push({ ...b, day: b.d, statusLabel: label[b.st], markStyle: mark(b.st),
+        nameStyle: 'font:500 19px/1.2 \'Cormorant Garamond\',serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' + (b.st === 'cancelled' ? 'text-decoration:line-through;color:var(--mut);' : ''),
+        bal: b.st === 'lead' ? 'No advance yet' : b.st === 'cancelled' ? 'Cancelled, advance kept' : b.bal > 0 ? 'Balance ₹' + b.bal.toLocaleString('en-IN') + ' on the day' : 'Paid in full',
+        balStyle: 'font:500 12px/16px Jost,sans-serif;margin-top:2px;color:' + (b.bal > 0 && b.st !== 'lead' && b.st !== 'cancelled' ? 'var(--gt)' : 'var(--mut)') + ';' });
+    });
+    return {
+      themeClass: theme === 'dark' ? 't-dark' : 't-light',
+      chips, groups, empty: keep.length === 0,
+      count: keep.length + (keep.length === 1 ? ' booking' : ' bookings'),
+      q: this.state.q, setQ: (e) => this.setState({ q: e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>

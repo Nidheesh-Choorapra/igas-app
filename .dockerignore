@@ -1,0 +1,14 @@
+node_modules
+.next
+storage
+backups
+.git
+.env
+.env.local
+infra/.terraform
+infra/.generated
+infra/*.tfstate
+infra/*.tfvars
+agent-transcripts
+app-screens
+design-system

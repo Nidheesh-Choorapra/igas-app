@@ -1,0 +1,28 @@
+<!-- @dsCard height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@400&display=swap">
+<style>
+html,body{margin:0;height:100%;}
+body{background:var(--bg);position:relative;overflow:hidden;width:960px;height:300px;}
+svg{position:absolute;inset:0;}
+.em{fill:var(--emerald-900);} .em2{fill:var(--emerald-950);} .gd{fill:var(--gold);}
+.rule{fill:none;stroke:var(--gold);stroke-width:1;}
+.name{position:absolute;left:48px;bottom:68px;max-width:440px;margin:0;font:300 100px/.95 var(--font-display);color:var(--ink);letter-spacing:-.01em;}
+.tag{position:absolute;left:52px;bottom:40px;max-width:440px;margin:0;font:400 13px/1.4 var(--font-sans);color:var(--ink-muted);letter-spacing:.04em;}
+</style>
+<svg width="960" height="300" viewBox="0 0 960 300" aria-hidden="true">
+<!--
+blocks: emerald-900 arch 240×300 (radius-arch top), gold slab 168×252 bleeding right, emerald-950 arch 96×156 cut into the gold
+arrangement: one tall arch with a satellite slab bleeding off the right edge and bottom, staggered by space-12 (48px)
+pattern: literal motif, the arch: the brand's signature frame is arched (radius-arch), so three gold hairline arches nest inside the emerald one
+scales: steps space-12 48, space-6 24, space-4 16; radius-arch (half the width of each arch)
+-->
+  <path class="em" d="M560 300 V120 A120 120 0 0 1 800 120 V300 Z"/>
+  <path class="rule" d="M584 300 V124 A96 96 0 0 1 776 124 V300"/>
+  <path class="rule" d="M608 300 V128 A72 72 0 0 1 752 128 V300"/>
+  <path class="rule" d="M632 300 V132 A48 48 0 0 1 728 132 V300"/>
+  <rect class="gd" x="792" y="48" width="168" height="252"/>
+  <path class="em2" d="M828 300 V192 A48 48 0 0 1 924 192 V300 Z"/>
+</svg>
+<h1 class="name">Iga's<br>Makeover</h1>
+<p class="tag">Bridal makeup, hair and saree draping, in emerald and gold.</p>
+<script></script>

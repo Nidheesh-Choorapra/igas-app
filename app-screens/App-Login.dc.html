@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio app — Login</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+.t-dark{--bg:#0a0d0c;--sf:#121715;--ln:#2a332f;--lns:#5c6661;--ink:#f4eee3;--mut:#a9a397;--gold:#c9a55c;--gt:#c9a55c;--pb:#c9a55c;--pt:#0a0d0c;--err:#d07a6c}
+.t-light{--bg:#fbf8f2;--sf:#ffffff;--ln:#e3dccd;--lns:#8d8676;--ink:#141716;--mut:#5c605c;--gold:#a8823a;--gt:#7e5f22;--pb:#0f3b30;--pt:#f4eee3;--err:#a3473a}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fld{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border:1px solid var(--lns);border-radius:2px;background:var(--sf);color:var(--ink);font:400 15px/20px Jost,sans-serif}
+.lbl{display:flex;flex-direction:column;gap:6px;font:500 12px/16px Jost,sans-serif;letter-spacing:.04em;color:var(--mut)}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 390px; height: 844px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: Jost, sans-serif; display: flex; flex-direction: column;">
+<div style="background: #032a22; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 0 0 195px 195px / 0 0 60px 60px;">
+<span style="font: 500 22px/1.2 Cinzel, serif; letter-spacing: .1em; color: #c9a55c;">IGA'S MAKEOVER</span>
+<span style="display: flex; align-items: center; gap: 10px; font: 500 10px/1.4 Cinzel, serif; letter-spacing: .3em; color: #c9c2b4;"><span style="width: 20px; height: 1px; background: #c9a55c;"></span>STUDIO<span style="width: 20px; height: 1px; background: #c9a55c;"></span></span>
+</div>
+<form style="flex: 1; padding: 40px 24px 32px; display: flex; flex-direction: column; gap: 18px;">
+<h1 style="margin: 0 0 6px; font: 400 32px/1.1 'Cormorant Garamond', serif;">Welcome back</h1>
+<label class="lbl">Email<input class="fld" type="email" autocomplete="username" value="studio@example.com"></label>
+<label class="lbl">Password
+<span style="position: relative; display: block;">
+<input class="fld" type="{{pwType}}" autocomplete="current-password" value="••••••••••" style="padding-right: 64px;">
+<button type="button" onClick="{{togglePw}}" aria-label="{{pwLabel}}" style="position: absolute; right: 4px; top: 4px; height: 40px; padding: 0 12px; border: 0; background: transparent; color: var(--gt); font: 500 12px/1 Jost, sans-serif; letter-spacing: .1em; cursor: pointer;">{{pwText}}</button>
+</span>
+</label>
+<sc-if value="{{showError}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; font: 400 13px/18px Jost, sans-serif; color: var(--mut);">If that email is the studio's, a reset link is on its way. It works for 30 minutes.</p>
+</sc-if>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font: 400 14px/20px Jost, sans-serif;"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: var(--gold);">Keep me signed in on this device</label>
+<a href="App-Calendar.dc.html" style="display: block; text-align: center; text-decoration: none; background: var(--pb); color: var(--pt); padding: 16px; border-radius: 2px; font: 500 13px/16px Jost, sans-serif; letter-spacing: .18em;">SIGN IN</a>
+<button type="button" onClick="{{toggleError}}" style="align-self: center; min-height: 44px; border: 0; background: transparent; color: var(--gt); font: 400 14px/20px Jost, sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 4px;">Forgot password?</button>
+<p style="margin: auto 0 0; text-align: center; font: 400 12px/18px Jost, sans-serif; color: var(--mut);">Private studio app. Clients sign agreements from the link they're sent.</p>
+</form>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pw: false, err: false }; }
+  renderVals() {
+    const theme = this.props.theme || 'dark';
+    return {
+      themeClass: theme === 'dark' ? 't-dark' : 't-light',
+      pwType: this.state.pw ? 'text' : 'password', pwText: this.state.pw ? 'HIDE' : 'SHOW',
+      pwLabel: this.state.pw ? 'Hide password' : 'Show password',
+      togglePw: () => this.setState({ pw: !this.state.pw }),
+      showError: this.state.err, toggleError: () => this.setState({ err: !this.state.err })
+    };
+  }
+}
+</script>
+</body>
+</html>

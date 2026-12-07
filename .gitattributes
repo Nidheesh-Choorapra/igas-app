@@ -1,0 +1,2 @@
+infra/bootstrap.sh text eol=lf
+infra/entrypoint.sh text eol=lf

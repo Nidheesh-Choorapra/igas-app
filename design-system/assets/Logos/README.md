@@ -1,0 +1,1 @@
+The emblem: a gold "I" with a woman's profile in flowing hair-lines and a botanical sprig, over "IGA'S MAKEOVER — BRIDAL MAKEUP ARTISTRY". It is a full-colour raster (1254×1254 PNG) on its own deep green ground. Place it on `emerald-950` so the edges disappear. Don't place it on ivory or black, don't crop the tagline off, and don't recolour it.

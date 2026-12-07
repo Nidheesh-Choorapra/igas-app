@@ -1,0 +1,15 @@
+node_modules
+.next
+storage
+backups
+.env
+.env.local
+.env.*.local
+infra/.terraform/
+infra/.generated/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfvars
+infra/crash.log
+npm-debug.log*
+*.tsbuildinfo

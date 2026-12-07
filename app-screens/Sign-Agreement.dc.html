@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Service agreement — Iga's Makeover</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+.t-dark{--bg:#0a0d0c;--sf:#121715;--ln:#2a332f;--lns:#5c6661;--ink:#f4eee3;--mut:#a9a397;--gold:#c9a55c;--gt:#c9a55c;--gs:#2b2617;--pb:#c9a55c;--pt:#0a0d0c}
+.t-light{--bg:#fbf8f2;--sf:#ffffff;--ln:#e3dccd;--lns:#8d8676;--ink:#141716;--mut:#5c605c;--gold:#a8823a;--gt:#7e5f22;--gs:#f3e9d2;--pb:#0f3b30;--pt:#f4eee3}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cl{margin:0;font:400 14px/22px Jost,sans-serif}
+.h{margin:0;font:500 11px/1.4 Cinzel,serif;letter-spacing:.28em;color:var(--gt)}
+.row{display:flex;justify-content:space-between;gap:12px;font:400 14px/22px Jost,sans-serif}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 390px; min-height: 844px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: Jost, sans-serif;">
+
+<header style="background: #032a22; color: #f4eee3; padding: 28px 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
+<span style="font: 500 20px/1.2 Cinzel, serif; letter-spacing: .08em; color: #c9a55c;">IGA'S MAKEOVER</span>
+<span style="display: flex; align-items: center; gap: 10px; font: 500 10px/1.4 Cinzel, serif; letter-spacing: .3em; color: #c9c2b4;"><span style="width: 20px; height: 1px; background: #c9a55c;"></span>BRIDAL MAKEUP ARTISTRY<span style="width: 20px; height: 1px; background: #c9a55c;"></span></span>
+</header>
+
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+<main style="padding: 28px 20px 40px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<h1 style="margin: 0; font: 400 34px/1.1 'Cormorant Garamond', serif;">Service agreement</h1>
+<p style="margin: 0; font: 400 14px/22px Jost, sans-serif; color: var(--mut);">Please read it through, then sign at the bottom.</p>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--gold); padding-top: 18px;">
+<p class="h">BETWEEN</p>
+<p class="cl"><strong style="font-weight: 500;">Iga's Makeover</strong>, [studio address] (“the Artist”)</p>
+<p class="cl">and <strong style="font-weight: 500;">Anjali Ramesh</strong>, Thrissur, Kerala (“the Client”)</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--ln); padding-top: 18px;">
+<p class="h">THE BOOKING</p>
+<div class="row"><span style="color: var(--mut);">Date</span><span>Sat, 12 Dec 2026</span></div>
+<div class="row"><span style="color: var(--mut);">Ready by</span><span>6:30 AM</span></div>
+<div class="row"><span style="color: var(--mut);">Location</span><span style="text-align: right;">Sree Krishna Temple, Guruvayur</span></div>
+<div class="row"><span style="color: var(--mut);">Type</span><span>Bridal · 14 persons</span></div>
+<div style="background: var(--gs); border-radius: 6px; padding: 12px 14px; margin-top: 6px; display: flex; flex-direction: column; gap: 2px;">
+<div class="row"><span>Makeup + Hair + Saree</span><span>× 4</span></div>
+<div class="row"><span>Makeup + Hair</span><span>× 2</span></div>
+<div class="row"><span>Makeup</span><span>× 3</span></div>
+<div class="row"><span>Saree</span><span>× 2</span></div>
+<div class="row"><span>Hair</span><span>× 3</span></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--ln); padding-top: 18px;">
+<p class="h">FEES</p>
+<div class="row"><span>Total</span><span>₹85,000</span></div>
+<div class="row"><span>Advance received, 20 Nov 2026</span><span>₹25,000</span></div>
+<div class="row" style="font-weight: 500;"><span>Balance on the day of work</span><span>₹60,000</span></div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--ln); padding-top: 18px;">
+<p class="h">TERMS</p>
+<p class="cl">1. The Artist will provide the services listed above on the date and at the location stated.</p>
+<p class="cl">2. The advance of ₹25,000 secures the date and is <strong style="font-weight: 500;">non-refundable</strong>, including if the Client cancels or postpones.</p>
+<p class="cl">3. The balance of ₹60,000 is to be paid in full on the day of work.</p>
+<p class="cl">4. Any change to the number of persons or services must be agreed with the Artist in advance and may change the total.</p>
+<p class="cl">5. The Client will make sure everyone is available at the location on time, so the work can be finished by the ready-by time.</p>
+<p class="cl" style="color: var(--mut);">[Add further terms here, e.g. travel and venue conditions]</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--gold); padding-top: 18px;">
+<p class="h">SIGNATURE</p>
+<label style="display: flex; flex-direction: column; gap: 6px; font: 500 12px/16px Jost, sans-serif; color: var(--mut);">Type your full name
+<input value="{{name}}" onChange="{{setName}}" placeholder="Anjali Ramesh" style="min-height: 44px; padding: 10px 12px; border: 1px solid var(--lns); border-radius: 2px; background: var(--sf); color: var(--ink); font: 400 15px/20px Jost, sans-serif;">
+</label>
+<button onClick="{{sign}}" aria-label="{{sigLabel}}" style="height: 120px; border: 1px dashed var(--lns); border-radius: 6px; background: var(--sf); color: var(--mut); cursor: pointer; display: grid; place-items: center; font: 400 14px/1 Jost, sans-serif;">
+<sc-if value="{{noSig}}" hint-placeholder-val="{{ true }}">Draw your signature here</sc-if>
+<sc-if value="{{hasSig}}" hint-placeholder-val="{{ false }}"><svg width="200" height="70" viewBox="0 0 200 70" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 50c10-30 22-40 26-30s-14 34-6 30 18-30 26-22-6 22 4 18 14-20 22-14 2 14 12 10 16-18 24-12 4 10 14 8 20-6 30-14 18-4 22 0"></path></svg></sc-if>
+</button>
+<label style="display: flex; align-items: flex-start; gap: 12px; font: 400 14px/22px Jost, sans-serif;"><input type="checkbox" checked="{{agree}}" onChange="{{toggleAgree}}" style="width: 20px; height: 20px; margin-top: 1px; accent-color: var(--gold); flex: none;">I have read and agree to the terms above, including that the advance is non-refundable.</label>
+<button onClick="{{submit}}" disabled="{{cantSubmit}}" style="{{submitStyle}}">SIGN AGREEMENT</button>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<main style="padding: 72px 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px;">
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="1.25" aria-hidden="true"><path d="M8 60V30a24 24 0 0 1 48 0v30"></path><path d="M22 34l7 7 13-14" stroke-width="1.6" stroke-linecap="round"></path></svg>
+<h1 style="margin: 0; font: 400 40px/1.05 'Cormorant Garamond', serif;">Thank you,<br><em style="color: var(--gold);">Anjali</em></h1>
+<p style="margin: 0; max-width: 300px; font: 300 16px/26px Jost, sans-serif; color: var(--mut);">We've received your signed agreement. We can't wait to get you ready on the 12th.</p>
+<span style="font: 500 11px/1.4 Cinzel, serif; letter-spacing: .28em; color: var(--gt);">IGA'S MAKEOVER</span>
+</main>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"light"},"$preview":{"width":390,"height":1950}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { theme: null, name: '', sig: false, agree: false, done: false }; }
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'light';
+    const ok = this.state.name.trim().length > 2 && this.state.sig && this.state.agree;
+    return {
+      themeClass: theme === 'dark' ? 't-dark' : 't-light',
+      name: this.state.name, setName: (e) => this.setState({ name: e.target.value }),
+      sign: () => this.setState({ sig: !this.state.sig }), noSig: !this.state.sig, hasSig: this.state.sig,
+      sigLabel: this.state.sig ? 'Clear signature' : 'Signature pad: draw your signature',
+      agree: this.state.agree, toggleAgree: () => this.setState({ agree: !this.state.agree }),
+      cantSubmit: !ok,
+      submitStyle: 'min-height:52px;border:0;border-radius:2px;font:500 13px/16px Jost,sans-serif;letter-spacing:.18em;background:var(--pb);color:var(--pt);' + (ok ? 'cursor:pointer;' : 'opacity:.45;cursor:not-allowed;'),
+      submit: () => { if (ok) this.setState({ done: true }); },
+      notDone: !this.state.done, done: this.state.done
+    };
+  }
+}
+</script>
+</body>
+</html>

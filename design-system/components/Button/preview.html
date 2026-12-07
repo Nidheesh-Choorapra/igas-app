@@ -1,0 +1,21 @@
+<!-- @dsCard group="Actions" height=150 subtitle="Primary, secondary, quiet" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+body{margin:0;background:var(--bg);font-family:var(--font-sans);}
+.wrap{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;padding:var(--space-6);}
+.btn{font:500 13px/16px var(--font-sans);letter-spacing:.18em;text-transform:uppercase;padding:14px 26px;border-radius:var(--radius-sm);border:1px solid transparent;cursor:pointer;background:none;color:var(--ink);}
+.btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.primary{background:var(--emerald-900);color:var(--on-emerald);}
+[data-theme="dark"] .primary{background:var(--gold);color:var(--on-gold);}
+.secondary{border-color:var(--gold);color:var(--gold-text);}
+.secondary:hover{background:var(--gold-soft);}
+.quiet{padding-left:0;padding-right:0;color:var(--ink);border-bottom:1px solid var(--gold);border-radius:0;padding-bottom:6px;}
+.btn[disabled]{opacity:.45;cursor:not-allowed;}
+</style>
+<div class="wrap">
+  <button class="btn primary">Book a consultation</button>
+  <button class="btn secondary">View portfolio</button>
+  <button class="btn quiet">Read her story</button>
+  <button class="btn primary" disabled>Saving…</button>
+</div>
+<script></script>

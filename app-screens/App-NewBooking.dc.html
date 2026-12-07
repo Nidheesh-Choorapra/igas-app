@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio app — New booking</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+.t-dark{--bg:#0a0d0c;--sf:#121715;--sr:#18201d;--ln:#2a332f;--lns:#5c6661;--ink:#f4eee3;--mut:#a9a397;--gold:#c9a55c;--gt:#c9a55c;--gs:#2b2617;--pb:#c9a55c;--pt:#0a0d0c;--err:#d07a6c}
+.t-light{--bg:#fbf8f2;--sf:#ffffff;--sr:#f4efe5;--ln:#e3dccd;--lns:#8d8676;--ink:#141716;--mut:#5c605c;--gold:#a8823a;--gt:#7e5f22;--gs:#f3e9d2;--pb:#0f3b30;--pt:#f4eee3;--err:#a3473a}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fld{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--lns);border-radius:2px;background:var(--sf);color:var(--ink);font:400 15px/20px Jost,sans-serif}
+.lbl{display:flex;flex-direction:column;gap:6px;font:500 12px/16px Jost,sans-serif;letter-spacing:.04em;color:var(--mut)}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 390px; min-height: 844px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: Jost, sans-serif; display: flex; flex-direction: column;">
+
+<header style="position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 1px solid var(--ln); padding: 12px 8px 12px 4px; display: flex; align-items: center; gap: 4px;">
+<a href="App-Calendar.dc.html" aria-label="Back to calendar" style="width: 44px; height: 44px; display: grid; place-items: center; color: var(--mut);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex: 1; font: 500 26px/1.1 'Cormorant Garamond', serif;">New booking</h1>
+<button onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--gold); cursor: pointer; display: grid; place-items: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"></path></svg></button>
+</header>
+
+<form style="padding: 20px 16px 120px; display: flex; flex-direction: column; gap: 32px;">
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+<legend style="padding: 0 0 10px; font: 500 11px/1.4 Cinzel, serif; letter-spacing: .28em; color: var(--gt);">STATUS</legend>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--lns); border-radius: 2px; overflow: hidden;">
+<sc-for list="{{statuses}}" as="s" hint-placeholder-count="3"><button type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="{{s.style}}">{{s.label}}</button></sc-for>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px;">
+<legend style="padding: 0 0 10px; font: 500 11px/1.4 Cinzel, serif; letter-spacing: .28em; color: var(--gt);">CLIENT</legend>
+<label class="lbl">Full name<input class="fld" value="Anjali Ramesh"></label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+<label class="lbl">Phone<input class="fld" inputmode="tel" value="+91 ••••• •••••"></label>
+<label class="lbl">Instagram<input class="fld" value="@anjali.r"></label>
+</div>
+<label class="lbl">Email<input class="fld" type="email" value="anjali@example.com"></label>
+<label class="lbl">Address (for the agreement)<input class="fld" value="Thrissur, Kerala"></label>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px;">
+<legend style="padding: 0 0 10px; font: 500 11px/1.4 Cinzel, serif; letter-spacing: .28em; color: var(--gt);">THE WORK</legend>
+<div class="lbl">Type of service
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+<label class="lbl">Date<input class="fld" type="date" value="2026-12-12"></label>
+<label class="lbl">Ready by<input class="fld" type="time" value="06:30"></label>
+</div>
+<label class="lbl">Location<input class="fld" value="Sree Krishna Temple, Guruvayur"></label>
+<label class="lbl">Map link (optional)<input class="fld" placeholder="Paste a Google Maps link"></label>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px;">
+<legend style="padding: 0 0 10px; font: 500 11px/1.4 Cinzel, serif; letter-spacing: .28em; color: var(--gt);">SERVICES</legend>
+<p style="margin: 0; font: 400 13px/18px Jost, sans-serif; color: var(--mut);">Add one line for each combination, then set how many people take it.</p>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="5">
+<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; gap: 6px; align-items: center;">
+<button type="button" onClick="{{l.tM}}" aria-pressed="{{l.pM}}" style="{{l.sM}}">Makeup</button>
+<button type="button" onClick="{{l.tH}}" aria-pressed="{{l.pH}}" style="{{l.sH}}">Hair</button>
+<button type="button" onClick="{{l.tS}}" aria-pressed="{{l.pS}}" style="{{l.sS}}">Saree</button>
+<button type="button" onClick="{{l.remove}}" aria-label="Remove this line" style="margin-left: auto; width: 36px; height: 36px; border: 0; background: transparent; color: var(--mut); font-size: 20px; cursor: pointer;">×</button>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+<span style="font: 400 14px/20px Jost, sans-serif;">{{l.name}}</span>
+<div style="display: flex; align-items: center; border: 1px solid var(--lns); border-radius: 2px;">
+<button type="button" onClick="{{l.dec}}" aria-label="One fewer person" style="width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink); font-size: 18px; cursor: pointer;">−</button>
+<span style="min-width: 28px; text-align: center; font: 500 16px/1 Jost, sans-serif;">{{l.n}}</span>
+<button type="button" onClick="{{l.inc}}" aria-label="One more person" style="width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink); font-size: 18px; cursor: pointer;">+</button>
+</div>
+</div>
+</div>
+</sc-for>
+<button type="button" onClick="{{addLine}}" style="min-height: 48px; border: 1px dashed var(--gold); border-radius: 6px; background: transparent; color: var(--gt); font: 500 13px/16px Jost, sans-serif; letter-spacing: .14em; cursor: pointer;">+ ADD COMBINATION</button>
+<div style="background: var(--gs); border-radius: 6px; padding: 14px 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center;">
+<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font: 500 26px/1 'Cormorant Garamond', serif;">{{persons}}</span><span style="font: 400 11px/14px Jost, sans-serif; color: var(--mut);">Persons</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font: 500 26px/1 'Cormorant Garamond', serif;">{{nM}}</span><span style="font: 400 11px/14px Jost, sans-serif; color: var(--mut);">Makeup</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font: 500 26px/1 'Cormorant Garamond', serif;">{{nH}}</span><span style="font: 400 11px/14px Jost, sans-serif; color: var(--mut);">Hair</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font: 500 26px/1 'Cormorant Garamond', serif;">{{nS}}</span><span style="font: 400 11px/14px Jost, sans-serif; color: var(--mut);">Saree</span></div>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px;">
+<legend style="padding: 0 0 10px; font: 500 11px/1.4 Cinzel, serif; letter-spacing: .28em; color: var(--gt);">PAYMENT</legend>
+<label class="lbl">Total amount (₹)<input class="fld" inputmode="numeric" value="{{total}}" onChange="{{setTotal}}"></label>
+<label class="lbl">Advance received (₹), non-refundable<input class="fld" inputmode="numeric" value="{{advance}}" onChange="{{setAdvance}}"></label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+<label class="lbl">Paid by<select class="fld"><option>UPI</option><option>Cash</option><option>Bank transfer</option></select></label>
+<label class="lbl">On<input class="fld" type="date" value="2026-11-20"></label>
+</div>
+<label class="lbl">Reference (UPI ID or note)<input class="fld" value="UPI 4471 2290"></label>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 0; border-top: 1px solid var(--ln);">
+<span style="font: 400 14px/20px Jost, sans-serif; color: var(--mut);">Balance on the day of work</span>
+<span style="font: 500 26px/1 'Cormorant Garamond', serif; color: var(--gt);">{{balance}}</span>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px;">
+<legend style="padding: 0 0 10px; font: 500 11px/1.4 Cinzel, serif; letter-spacing: .28em; color: var(--gt);">NOTES</legend>
+<textarea class="fld" rows="3" aria-label="Notes">Bride prefers a soft matte finish. Jasmine for the hair will be arranged by the family.</textarea>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font: 400 14px/20px Jost, sans-serif;"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: var(--gold);">Create the agreement link after saving</label>
+</fieldset>
+</form>
+
+<div style="position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--ln); padding: 12px 16px 20px;">
+<a href="App-Booking.dc.html" style="display: block; text-align: center; text-decoration: none; background: var(--pb); color: var(--pt); padding: 16px; border-radius: 2px; font: 500 13px/16px Jost, sans-serif; letter-spacing: .18em;">SAVE BOOKING</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"light"},"$preview":{"width":390,"height":2700}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { theme: null, status: 'advance', cat: 'Bridal', total: '85000', advance: '25000',
+      lines: [ { m: 1, h: 1, s: 1, n: 4 }, { m: 1, h: 1, s: 0, n: 2 }, { m: 1, h: 0, s: 0, n: 3 }, { m: 0, h: 0, s: 1, n: 2 }, { m: 0, h: 1, s: 0, n: 3 } ] };
+  }
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'light';
+    const isDark = theme === 'dark';
+    const chip = (on) => 'min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;font:500 13px/1 Jost,sans-serif;' +
+      (on ? 'background:var(--gold);color:var(--pt);border:1px solid var(--gold);' : 'background:transparent;color:var(--ink);border:1px solid var(--lns);');
+    const seg = (on) => 'min-height:44px;border:0;cursor:pointer;font:500 13px/1 Jost,sans-serif;' + (on ? 'background:var(--pb);color:var(--pt);' : 'background:var(--sf);color:var(--ink);');
+    const statuses = [['lead', 'Lead'], ['advance', 'Advance paid'], ['confirmed', 'Confirmed']].map(([k, label]) => ({
+      label, pressed: String(this.state.status === k), style: seg(this.state.status === k), pick: () => this.setState({ status: k }) }));
+    const cats = ['Bridal', 'Groom', 'Guest', 'Model shoot'].map((c) => ({
+      label: c, pressed: String(this.state.cat === c), style: chip(this.state.cat === c), pick: () => this.setState({ cat: c }) }));
+    const L = this.state.lines;
+    const upd = (i, patch) => this.setState({ lines: L.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
+    const lines = L.map((x, i) => {
+      const parts = [x.m && 'Makeup', x.h && 'Hair', x.s && 'Saree'].filter(Boolean);
+      return {
+        n: x.n, name: parts.length ? parts.join(' + ') : 'Pick at least one service',
+        pM: String(!!x.m), pH: String(!!x.h), pS: String(!!x.s), sM: chip(x.m), sH: chip(x.h), sS: chip(x.s),
+        tM: () => upd(i, { m: x.m ? 0 : 1 }), tH: () => upd(i, { h: x.h ? 0 : 1 }), tS: () => upd(i, { s: x.s ? 0 : 1 }),
+        inc: () => upd(i, { n: x.n + 1 }), dec: () => upd(i, { n: Math.max(1, x.n - 1) }),
+        remove: () => this.setState({ lines: L.filter((_, j) => j !== i) })
+      };
+    });
+    const sum = (f) => L.reduce((a, x) => a + (f(x) ? x.n : 0), 0);
+    const num = (v) => parseInt(String(v).replace(/[^0-9]/g, ''), 10) || 0;
+    const bal = Math.max(0, num(this.state.total) - num(this.state.advance));
+    return {
+      themeClass: isDark ? 't-dark' : 't-light',
+      themeLabel: isDark ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: () => this.setState({ theme: isDark ? 'light' : 'dark' }),
+      statuses, cats, lines,
+      addLine: () => this.setState({ lines: L.concat([{ m: 1, h: 0, s: 0, n: 1 }]) }),
+      persons: sum(() => true), nM: sum((x) => x.m), nH: sum((x) => x.h), nS: sum((x) => x.s),
+      total: this.state.total, advance: this.state.advance,
+      setTotal: (e) => this.setState({ total: e.target.value }),
+      setAdvance: (e) => this.setState({ advance: e.target.value }),
+      balance: '₹' + bal.toLocaleString('en-IN')
+    };
+  }
+}
+</script>
+</body>
+</html>

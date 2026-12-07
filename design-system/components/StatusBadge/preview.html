@@ -1,0 +1,23 @@
+<!-- @dsCard group="Status" height=140 subtitle="Booking status: shape + word" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+body{margin:0;background:var(--bg);font-family:var(--font-sans);}
+.wrap{display:flex;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-6);}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:var(--radius-pill);background:var(--surface);border:1px solid var(--line);font:500 12px/16px var(--font-sans);letter-spacing:.04em;color:var(--ink);}
+.mark{width:12px;height:12px;border-radius:50%;flex:none;box-sizing:border-box;}
+.lead .mark{border:1.5px dashed var(--status-lead);}
+.advance .mark{border:1.5px solid var(--status-advance);background:linear-gradient(90deg,var(--status-advance) 50%,transparent 50%);}
+.confirmed .mark{background:var(--status-confirmed);}
+.done .mark,.cancelled .mark{border-radius:0;background:none;position:relative;}
+.done .mark::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid var(--status-done);border-width:0 2px 2px 0;transform:rotate(45deg);}
+.cancelled .mark::before,.cancelled .mark::after{content:"";position:absolute;left:5px;top:0;width:2px;height:12px;background:var(--status-cancelled);transform:rotate(45deg);}
+.cancelled .mark::after{transform:rotate(-45deg);}
+</style>
+<div class="wrap">
+  <span class="badge lead"><span class="mark"></span>Lead</span>
+  <span class="badge advance"><span class="mark"></span>Advance paid</span>
+  <span class="badge confirmed"><span class="mark"></span>Confirmed</span>
+  <span class="badge done"><span class="mark"></span>Completed</span>
+  <span class="badge cancelled"><span class="mark"></span>Cancelled</span>
+</div>
+<script></script>

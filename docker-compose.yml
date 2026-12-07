@@ -1,6 +1,6 @@
 services:
   mongo:
-    image: mongo:7.0.50
+    image: mongo:7.0.48
     container_name: igas-mongo
     restart: unless-stopped
     ports:

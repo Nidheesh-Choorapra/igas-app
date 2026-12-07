@@ -34,7 +34,7 @@ resource "docker_volume" "caddy" {
 }
 
 resource "docker_image" "mongo" {
-  name         = "mongo:7.0.50"
+  name         = "mongo:7.0.48"
   keep_locally = true
 }
 

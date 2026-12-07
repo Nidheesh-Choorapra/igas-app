@@ -35,12 +35,12 @@ services:
       APP_URL: ${APP_URL:-http://localhost:3010}
       ADMIN_URL: ${ADMIN_URL:-}
       TZ: Asia/Kolkata
-      PDF_DIR: /app/storage/agreements
+      PDF_DIR: /srv/igas/storage/agreements
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
     ports:
       - "127.0.0.1:3010:3000"
     volumes:
-      - agreements:/app/storage
+      - agreements:/srv/igas/storage
 
   caddy:
     image: caddy:2

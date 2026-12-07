@@ -95,7 +95,7 @@ resource "docker_container" "app" {
     "TZ=Asia/Kolkata",
     "PORT=3000",
     "HOSTNAME=0.0.0.0",
-    "PDF_DIR=/app/storage/agreements",
+    "PDF_DIR=/srv/igas/storage/agreements",
     "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
     "MONGODB_URI=mongodb://${var.mongo_user}:${var.mongo_password}@mongo:27017/igas?authSource=admin",
     "SESSION_SECRET=${var.session_secret}",
@@ -114,7 +114,7 @@ resource "docker_container" "app" {
   mounts {
     type   = "volume"
     source = docker_volume.agreements.name
-    target = "/app/storage"
+    target = "/srv/igas/storage"
   }
 
   dynamic "ports" {

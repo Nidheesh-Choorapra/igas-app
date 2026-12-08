@@ -18,6 +18,10 @@ export default async function SettingsPage() {
           leadAfterDays: settings.reminders?.leadAfterDays || 3,
           balanceDue: settings.reminders?.balanceDue !== false,
         },
+        socialLinks: {
+          instagram: settings.socialLinks?.instagram || "",
+          email: settings.socialLinks?.email || "",
+        },
         theme: settings.theme || "dark",
         email: settings.admin.email,
         vapidPublicKey: vapidPublicKey(),

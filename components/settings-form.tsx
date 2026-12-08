@@ -9,6 +9,7 @@ type Settings = {
   studioAddress: string;
   agreementClauses: string[];
   reminders: { dayBeforeAt: string; morningOfAt: string; leadAfterDays: number; balanceDue: boolean };
+  socialLinks: { instagram: string; email: string };
   theme: ThemeChoice;
   email: string;
   vapidPublicKey: string;
@@ -30,6 +31,8 @@ export function SettingsForm({ initial }: { initial: Settings }) {
   const [morningOfAt, setMorningOfAt] = useState(initial.reminders.morningOfAt);
   const [leadAfterDays, setLeadAfterDays] = useState(initial.reminders.leadAfterDays);
   const [balanceDue, setBalanceDue] = useState(initial.reminders.balanceDue);
+  const [instagram, setInstagram] = useState(initial.socialLinks.instagram);
+  const [contactEmail, setContactEmail] = useState(initial.socialLinks.email);
   const [theme, setTheme] = useState<ThemeChoice>(initial.theme);
   const [pushOn, setPushOn] = useState(false);
   const [pushNote, setPushNote] = useState("Off for this phone");
@@ -118,6 +121,7 @@ export function SettingsForm({ initial }: { initial: Settings }) {
         studioAddress,
         agreementClauses: clauses.map((clause) => clause.trim()).filter(Boolean),
         reminders: { dayBeforeAt, morningOfAt, leadAfterDays, balanceDue },
+        socialLinks: { instagram, email: contactEmail },
         theme,
       }),
     });
@@ -164,6 +168,8 @@ export function SettingsForm({ initial }: { initial: Settings }) {
         <p className="kick">STUDIO</p>
         <label className="lbl">Studio name<input className="fld" value={studioName} onChange={(event) => setStudioName(event.target.value)} required /></label>
         <label className="lbl">Studio address (printed on agreements)<input className="fld" value={studioAddress} onChange={(event) => setStudioAddress(event.target.value)} placeholder="Street, town, district, PIN" /></label>
+        <label className="lbl">Instagram, shown on the website<input className="fld" value={instagram} onChange={(event) => setInstagram(event.target.value)} placeholder="without @" /></label>
+        <label className="lbl">Email, shown on the website<input className="fld" type="email" value={contactEmail} onChange={(event) => setContactEmail(event.target.value)} placeholder="studio@example.com" /></label>
       </section>
       <section className="card">
         <div style={{ display: "flex", justifyContent: "space-between" }}>

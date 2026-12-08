@@ -69,18 +69,6 @@ export async function db() {
   startScheduler();
 }
 
-export async function publicStudio() {
-  await db();
-  const settings = await Settings.findOne({ singleton: "studio" }).select("studioName studioAddress socialLinks").lean();
-  const social = settings?.socialLinks || {};
-  return {
-    name: settings?.studioName?.trim() || "Iga's Makeover",
-    address: settings?.studioAddress?.trim() || "",
-    instagram: (social.instagram || "").replace(/^@/, "").trim(),
-    email: (social.email || "").trim().toLowerCase(),
-  };
-}
-
 export async function getSettings() {
   await db();
   const settings = await Settings.findOne({ singleton: "studio" });

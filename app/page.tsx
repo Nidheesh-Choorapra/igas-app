@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { PublicSite } from "@/components/public-site";
-import { publicStudio } from "@/lib/db";
 import { getSession } from "@/lib/session";
 
 function hostnameOf(value: string | undefined) {
@@ -25,20 +24,13 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!(await onPublicSite())) return {};
   return {
     title: { absolute: "Iga's Makeover" },
-    description: "Bridal makeup, hair styling and saree draping in Kerala. Grace, made to last.",
-    robots: { index: true, follow: true },
-    openGraph: {
-      title: "Iga's Makeover",
-      description: "Bridal makeup, hair styling and saree draping in Kerala.",
-      url: "https://igasmakeover.in",
-    },
+    description: "Coming soon.",
+    robots: { index: false, follow: false },
   };
 }
 
 export default async function HomePage() {
-  if (await onPublicSite()) {
-    return <PublicSite studio={await publicStudio()} />;
-  }
+  if (await onPublicSite()) return <PublicSite />;
   const session = await getSession();
   redirect(session.admin ? "/app" : "/login");
 }

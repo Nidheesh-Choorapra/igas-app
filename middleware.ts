@@ -27,15 +27,11 @@ function contentSecurityPolicy() {
 }
 
 function applyHeaders(response: NextResponse, request: NextRequest) {
-  const { pathname } = request.nextUrl;
-  const sign = pathname.startsWith("/sign") || pathname.startsWith("/api/sign");
-  const host = requestHostname(request);
-  const publicHost = siteHostname(process.env.APP_URL);
-  const indexable = Boolean(publicHost) && host === publicHost && !sign && !pathname.startsWith("/api") && !pathname.startsWith("/app");
+  const sign = request.nextUrl.pathname.startsWith("/sign");
   response.headers.set("X-Frame-Options", "DENY");
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("Referrer-Policy", sign ? "no-referrer" : "strict-origin-when-cross-origin");
-  if (!indexable) response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
   response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   response.headers.set("Content-Security-Policy", contentSecurityPolicy());
   if (process.env.NODE_ENV === "production") {

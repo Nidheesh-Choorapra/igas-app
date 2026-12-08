@@ -65,7 +65,6 @@ export function PublicSite({ studio }: { studio: Studio }) {
             <p className="kick">The studio</p>
             <h2>One artist, from the first conversation to the last pin</h2>
             <p>Iga&apos;s Makeover is a bridal studio in Kerala. We sit with you before the day, then arrive ready for the clothes, the light and the people around you.</p>
-            {studio.address ? <p className="site-address">{studio.address}</p> : null}
           </div>
         </section>
 
